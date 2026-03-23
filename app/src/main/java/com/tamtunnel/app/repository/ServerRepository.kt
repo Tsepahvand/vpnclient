@@ -17,10 +17,12 @@ class ServerRepository @Inject constructor(
 ) {
     fun getAllServers(): Flow<List<ServerEntity>> = serverDao.getAllServers()
 
-    fun getSelectedServer(): Flow<ServerEntity?> = preferencesManager.selectedServerId
-        .flatMapLatest { id ->
-            if (id > 0) serverDao.getServerByIdFlow(id) else flowOf(null)
-        }
+    fun getSelectedServer(): Flow<ServerEntity?> = combine(
+        preferencesManager.selectedServerId,
+        serverDao.getAllServers()
+    ) { selectedId, servers ->
+        if (selectedId > 0) servers.firstOrNull { it.id == selectedId } else null
+    }
 
     fun getServersBySubscription(subscriptionId: Long): Flow<List<ServerEntity>> =
         serverDao.getServersBySubscription(subscriptionId)

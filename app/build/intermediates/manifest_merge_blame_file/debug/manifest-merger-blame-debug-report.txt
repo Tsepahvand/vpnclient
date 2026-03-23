@@ -38,47 +38,47 @@
 21-->/Users/taha/code/cursor_f/vpnclient/app/src/main/AndroidManifest.xml:12:58-82
 22
 23    <permission
-23-->[androidx.core:core:1.12.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/947c69528c2c3619239c9f806cfd85a9/transformed/core-1.12.0/AndroidManifest.xml:22:5-24:47
+23-->[androidx.core:core:1.12.0] /Users/taha/.gradle/caches/transforms-3/947c69528c2c3619239c9f806cfd85a9/transformed/core-1.12.0/AndroidManifest.xml:22:5-24:47
 24        android:name="com.tamtunnel.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-24-->[androidx.core:core:1.12.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/947c69528c2c3619239c9f806cfd85a9/transformed/core-1.12.0/AndroidManifest.xml:23:9-81
+24-->[androidx.core:core:1.12.0] /Users/taha/.gradle/caches/transforms-3/947c69528c2c3619239c9f806cfd85a9/transformed/core-1.12.0/AndroidManifest.xml:23:9-81
 25        android:protectionLevel="signature" />
-25-->[androidx.core:core:1.12.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/947c69528c2c3619239c9f806cfd85a9/transformed/core-1.12.0/AndroidManifest.xml:24:9-44
+25-->[androidx.core:core:1.12.0] /Users/taha/.gradle/caches/transforms-3/947c69528c2c3619239c9f806cfd85a9/transformed/core-1.12.0/AndroidManifest.xml:24:9-44
 26
 27    <uses-permission android:name="com.tamtunnel.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-27-->[androidx.core:core:1.12.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/947c69528c2c3619239c9f806cfd85a9/transformed/core-1.12.0/AndroidManifest.xml:26:5-97
-27-->[androidx.core:core:1.12.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/947c69528c2c3619239c9f806cfd85a9/transformed/core-1.12.0/AndroidManifest.xml:26:22-94
+27-->[androidx.core:core:1.12.0] /Users/taha/.gradle/caches/transforms-3/947c69528c2c3619239c9f806cfd85a9/transformed/core-1.12.0/AndroidManifest.xml:26:5-97
+27-->[androidx.core:core:1.12.0] /Users/taha/.gradle/caches/transforms-3/947c69528c2c3619239c9f806cfd85a9/transformed/core-1.12.0/AndroidManifest.xml:26:22-94
 28
 29    <uses-feature
-29-->[com.journeyapps:zxing-android-embedded:4.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:28:5-30:36
+29-->[com.journeyapps:zxing-android-embedded:4.3.0] /Users/taha/.gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:28:5-30:36
 30        android:name="android.hardware.camera.front"
-30-->[com.journeyapps:zxing-android-embedded:4.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:29:9-53
+30-->[com.journeyapps:zxing-android-embedded:4.3.0] /Users/taha/.gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:29:9-53
 31        android:required="false" /> <!-- TODO replace above two with next line after Android 4.2 -->
-31-->[com.journeyapps:zxing-android-embedded:4.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:30:9-33
+31-->[com.journeyapps:zxing-android-embedded:4.3.0] /Users/taha/.gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:30:9-33
 32    <!-- <uses-feature android:name="android.hardware.camera.any"/> -->
 33    <uses-feature
-33-->[com.journeyapps:zxing-android-embedded:4.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:33:5-35:36
+33-->[com.journeyapps:zxing-android-embedded:4.3.0] /Users/taha/.gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:33:5-35:36
 34        android:name="android.hardware.camera.autofocus"
-34-->[com.journeyapps:zxing-android-embedded:4.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:34:9-57
+34-->[com.journeyapps:zxing-android-embedded:4.3.0] /Users/taha/.gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:34:9-57
 35        android:required="false" />
-35-->[com.journeyapps:zxing-android-embedded:4.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:35:9-33
+35-->[com.journeyapps:zxing-android-embedded:4.3.0] /Users/taha/.gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:35:9-33
 36    <uses-feature
-36-->[com.journeyapps:zxing-android-embedded:4.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:36:5-38:36
+36-->[com.journeyapps:zxing-android-embedded:4.3.0] /Users/taha/.gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:36:5-38:36
 37        android:name="android.hardware.camera.flash"
-37-->[com.journeyapps:zxing-android-embedded:4.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:37:9-53
+37-->[com.journeyapps:zxing-android-embedded:4.3.0] /Users/taha/.gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:37:9-53
 38        android:required="false" />
-38-->[com.journeyapps:zxing-android-embedded:4.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:38:9-33
+38-->[com.journeyapps:zxing-android-embedded:4.3.0] /Users/taha/.gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:38:9-33
 39    <uses-feature
-39-->[com.journeyapps:zxing-android-embedded:4.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:39:5-41:36
+39-->[com.journeyapps:zxing-android-embedded:4.3.0] /Users/taha/.gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:39:5-41:36
 40        android:name="android.hardware.screen.landscape"
-40-->[com.journeyapps:zxing-android-embedded:4.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:40:9-57
+40-->[com.journeyapps:zxing-android-embedded:4.3.0] /Users/taha/.gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:40:9-57
 41        android:required="false" />
-41-->[com.journeyapps:zxing-android-embedded:4.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:41:9-33
+41-->[com.journeyapps:zxing-android-embedded:4.3.0] /Users/taha/.gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:41:9-33
 42    <uses-feature
-42-->[com.journeyapps:zxing-android-embedded:4.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:42:5-44:36
+42-->[com.journeyapps:zxing-android-embedded:4.3.0] /Users/taha/.gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:42:5-44:36
 43        android:name="android.hardware.wifi"
-43-->[com.journeyapps:zxing-android-embedded:4.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:43:9-45
+43-->[com.journeyapps:zxing-android-embedded:4.3.0] /Users/taha/.gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:43:9-45
 44        android:required="false" />
-44-->[com.journeyapps:zxing-android-embedded:4.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:44:9-33
+44-->[com.journeyapps:zxing-android-embedded:4.3.0] /Users/taha/.gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:44:9-33
 45
 46    <application
 46-->/Users/taha/code/cursor_f/vpnclient/app/src/main/AndroidManifest.xml:14:5-43:19
@@ -87,7 +87,7 @@
 48        android:allowBackup="true"
 48-->/Users/taha/code/cursor_f/vpnclient/app/src/main/AndroidManifest.xml:16:9-35
 49        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-49-->[androidx.core:core:1.12.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/947c69528c2c3619239c9f806cfd85a9/transformed/core-1.12.0/AndroidManifest.xml:28:18-86
+49-->[androidx.core:core:1.12.0] /Users/taha/.gradle/caches/transforms-3/947c69528c2c3619239c9f806cfd85a9/transformed/core-1.12.0/AndroidManifest.xml:28:18-86
 50        android:debuggable="true"
 51        android:extractNativeLibs="false"
 52        android:icon="@mipmap/ic_launcher"
@@ -141,107 +141,107 @@
 77        </service>
 78
 79        <activity
-79-->[androidx.compose.ui:ui-tooling-android:1.5.4] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/c1d6b68bea616ee90701e9d3de17db2b/transformed/ui-tooling-release/AndroidManifest.xml:23:9-25:39
+79-->[androidx.compose.ui:ui-tooling-android:1.5.4] /Users/taha/.gradle/caches/transforms-3/c1d6b68bea616ee90701e9d3de17db2b/transformed/ui-tooling-release/AndroidManifest.xml:23:9-25:39
 80            android:name="androidx.compose.ui.tooling.PreviewActivity"
-80-->[androidx.compose.ui:ui-tooling-android:1.5.4] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/c1d6b68bea616ee90701e9d3de17db2b/transformed/ui-tooling-release/AndroidManifest.xml:24:13-71
+80-->[androidx.compose.ui:ui-tooling-android:1.5.4] /Users/taha/.gradle/caches/transforms-3/c1d6b68bea616ee90701e9d3de17db2b/transformed/ui-tooling-release/AndroidManifest.xml:24:13-71
 81            android:exported="true" />
-81-->[androidx.compose.ui:ui-tooling-android:1.5.4] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/c1d6b68bea616ee90701e9d3de17db2b/transformed/ui-tooling-release/AndroidManifest.xml:25:13-36
+81-->[androidx.compose.ui:ui-tooling-android:1.5.4] /Users/taha/.gradle/caches/transforms-3/c1d6b68bea616ee90701e9d3de17db2b/transformed/ui-tooling-release/AndroidManifest.xml:25:13-36
 82        <activity
-82-->[androidx.compose.ui:ui-test-manifest:1.5.4] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/004c5827b5f0a2b6799d36678ed25f43/transformed/ui-test-manifest-1.5.4/AndroidManifest.xml:23:9-25:39
+82-->[androidx.compose.ui:ui-test-manifest:1.5.4] /Users/taha/.gradle/caches/transforms-3/004c5827b5f0a2b6799d36678ed25f43/transformed/ui-test-manifest-1.5.4/AndroidManifest.xml:23:9-25:39
 83            android:name="androidx.activity.ComponentActivity"
-83-->[androidx.compose.ui:ui-test-manifest:1.5.4] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/004c5827b5f0a2b6799d36678ed25f43/transformed/ui-test-manifest-1.5.4/AndroidManifest.xml:24:13-63
+83-->[androidx.compose.ui:ui-test-manifest:1.5.4] /Users/taha/.gradle/caches/transforms-3/004c5827b5f0a2b6799d36678ed25f43/transformed/ui-test-manifest-1.5.4/AndroidManifest.xml:24:13-63
 84            android:exported="true" />
-84-->[androidx.compose.ui:ui-test-manifest:1.5.4] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/004c5827b5f0a2b6799d36678ed25f43/transformed/ui-test-manifest-1.5.4/AndroidManifest.xml:25:13-36
+84-->[androidx.compose.ui:ui-test-manifest:1.5.4] /Users/taha/.gradle/caches/transforms-3/004c5827b5f0a2b6799d36678ed25f43/transformed/ui-test-manifest-1.5.4/AndroidManifest.xml:25:13-36
 85
 86        <provider
-86-->[androidx.emoji2:emoji2:1.4.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/23a84bff844efc7c3f5b36810685cff2/transformed/emoji2-1.4.0/AndroidManifest.xml:24:9-32:20
+86-->[androidx.emoji2:emoji2:1.4.0] /Users/taha/.gradle/caches/transforms-3/23a84bff844efc7c3f5b36810685cff2/transformed/emoji2-1.4.0/AndroidManifest.xml:24:9-32:20
 87            android:name="androidx.startup.InitializationProvider"
-87-->[androidx.emoji2:emoji2:1.4.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/23a84bff844efc7c3f5b36810685cff2/transformed/emoji2-1.4.0/AndroidManifest.xml:25:13-67
+87-->[androidx.emoji2:emoji2:1.4.0] /Users/taha/.gradle/caches/transforms-3/23a84bff844efc7c3f5b36810685cff2/transformed/emoji2-1.4.0/AndroidManifest.xml:25:13-67
 88            android:authorities="com.tamtunnel.app.androidx-startup"
-88-->[androidx.emoji2:emoji2:1.4.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/23a84bff844efc7c3f5b36810685cff2/transformed/emoji2-1.4.0/AndroidManifest.xml:26:13-68
+88-->[androidx.emoji2:emoji2:1.4.0] /Users/taha/.gradle/caches/transforms-3/23a84bff844efc7c3f5b36810685cff2/transformed/emoji2-1.4.0/AndroidManifest.xml:26:13-68
 89            android:exported="false" >
-89-->[androidx.emoji2:emoji2:1.4.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/23a84bff844efc7c3f5b36810685cff2/transformed/emoji2-1.4.0/AndroidManifest.xml:27:13-37
+89-->[androidx.emoji2:emoji2:1.4.0] /Users/taha/.gradle/caches/transforms-3/23a84bff844efc7c3f5b36810685cff2/transformed/emoji2-1.4.0/AndroidManifest.xml:27:13-37
 90            <meta-data
-90-->[androidx.emoji2:emoji2:1.4.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/23a84bff844efc7c3f5b36810685cff2/transformed/emoji2-1.4.0/AndroidManifest.xml:29:13-31:52
+90-->[androidx.emoji2:emoji2:1.4.0] /Users/taha/.gradle/caches/transforms-3/23a84bff844efc7c3f5b36810685cff2/transformed/emoji2-1.4.0/AndroidManifest.xml:29:13-31:52
 91                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-91-->[androidx.emoji2:emoji2:1.4.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/23a84bff844efc7c3f5b36810685cff2/transformed/emoji2-1.4.0/AndroidManifest.xml:30:17-75
+91-->[androidx.emoji2:emoji2:1.4.0] /Users/taha/.gradle/caches/transforms-3/23a84bff844efc7c3f5b36810685cff2/transformed/emoji2-1.4.0/AndroidManifest.xml:30:17-75
 92                android:value="androidx.startup" />
-92-->[androidx.emoji2:emoji2:1.4.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/23a84bff844efc7c3f5b36810685cff2/transformed/emoji2-1.4.0/AndroidManifest.xml:31:17-49
+92-->[androidx.emoji2:emoji2:1.4.0] /Users/taha/.gradle/caches/transforms-3/23a84bff844efc7c3f5b36810685cff2/transformed/emoji2-1.4.0/AndroidManifest.xml:31:17-49
 93            <meta-data
-93-->[androidx.lifecycle:lifecycle-process:2.6.2] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/59ffaafaea3cbfd3f9065d3969d86d88/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:29:13-31:52
+93-->[androidx.lifecycle:lifecycle-process:2.6.2] /Users/taha/.gradle/caches/transforms-3/59ffaafaea3cbfd3f9065d3969d86d88/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:29:13-31:52
 94                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-94-->[androidx.lifecycle:lifecycle-process:2.6.2] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/59ffaafaea3cbfd3f9065d3969d86d88/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:30:17-78
+94-->[androidx.lifecycle:lifecycle-process:2.6.2] /Users/taha/.gradle/caches/transforms-3/59ffaafaea3cbfd3f9065d3969d86d88/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:30:17-78
 95                android:value="androidx.startup" />
-95-->[androidx.lifecycle:lifecycle-process:2.6.2] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/59ffaafaea3cbfd3f9065d3969d86d88/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:31:17-49
+95-->[androidx.lifecycle:lifecycle-process:2.6.2] /Users/taha/.gradle/caches/transforms-3/59ffaafaea3cbfd3f9065d3969d86d88/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:31:17-49
 96            <meta-data
-96-->[androidx.profileinstaller:profileinstaller:1.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
+96-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/taha/.gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
 97                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-97-->[androidx.profileinstaller:profileinstaller:1.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
+97-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/taha/.gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
 98                android:value="androidx.startup" />
-98-->[androidx.profileinstaller:profileinstaller:1.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
+98-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/taha/.gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
 99        </provider>
 100
 101        <service
-101-->[androidx.room:room-runtime:2.6.1] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/825140fbad0304de13f6e5a70343a42c/transformed/room-runtime-2.6.1/AndroidManifest.xml:24:9-28:63
+101-->[androidx.room:room-runtime:2.6.1] /Users/taha/.gradle/caches/transforms-3/825140fbad0304de13f6e5a70343a42c/transformed/room-runtime-2.6.1/AndroidManifest.xml:24:9-28:63
 102            android:name="androidx.room.MultiInstanceInvalidationService"
-102-->[androidx.room:room-runtime:2.6.1] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/825140fbad0304de13f6e5a70343a42c/transformed/room-runtime-2.6.1/AndroidManifest.xml:25:13-74
+102-->[androidx.room:room-runtime:2.6.1] /Users/taha/.gradle/caches/transforms-3/825140fbad0304de13f6e5a70343a42c/transformed/room-runtime-2.6.1/AndroidManifest.xml:25:13-74
 103            android:directBootAware="true"
-103-->[androidx.room:room-runtime:2.6.1] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/825140fbad0304de13f6e5a70343a42c/transformed/room-runtime-2.6.1/AndroidManifest.xml:26:13-43
+103-->[androidx.room:room-runtime:2.6.1] /Users/taha/.gradle/caches/transforms-3/825140fbad0304de13f6e5a70343a42c/transformed/room-runtime-2.6.1/AndroidManifest.xml:26:13-43
 104            android:exported="false" />
-104-->[androidx.room:room-runtime:2.6.1] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/825140fbad0304de13f6e5a70343a42c/transformed/room-runtime-2.6.1/AndroidManifest.xml:27:13-37
+104-->[androidx.room:room-runtime:2.6.1] /Users/taha/.gradle/caches/transforms-3/825140fbad0304de13f6e5a70343a42c/transformed/room-runtime-2.6.1/AndroidManifest.xml:27:13-37
 105
 106        <receiver
-106-->[androidx.profileinstaller:profileinstaller:1.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
+106-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/taha/.gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
 107            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-107-->[androidx.profileinstaller:profileinstaller:1.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
+107-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/taha/.gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
 108            android:directBootAware="false"
-108-->[androidx.profileinstaller:profileinstaller:1.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
+108-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/taha/.gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
 109            android:enabled="true"
-109-->[androidx.profileinstaller:profileinstaller:1.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
+109-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/taha/.gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
 110            android:exported="true"
-110-->[androidx.profileinstaller:profileinstaller:1.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
+110-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/taha/.gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
 111            android:permission="android.permission.DUMP" >
-111-->[androidx.profileinstaller:profileinstaller:1.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
+111-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/taha/.gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
 112            <intent-filter>
-112-->[androidx.profileinstaller:profileinstaller:1.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
+112-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/taha/.gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
 113                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-113-->[androidx.profileinstaller:profileinstaller:1.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
-113-->[androidx.profileinstaller:profileinstaller:1.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
+113-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/taha/.gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
+113-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/taha/.gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
 114            </intent-filter>
 115            <intent-filter>
-115-->[androidx.profileinstaller:profileinstaller:1.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
+115-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/taha/.gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
 116                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-116-->[androidx.profileinstaller:profileinstaller:1.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
-116-->[androidx.profileinstaller:profileinstaller:1.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
+116-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/taha/.gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
+116-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/taha/.gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
 117            </intent-filter>
 118            <intent-filter>
-118-->[androidx.profileinstaller:profileinstaller:1.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
+118-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/taha/.gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
 119                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-119-->[androidx.profileinstaller:profileinstaller:1.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
-119-->[androidx.profileinstaller:profileinstaller:1.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
+119-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/taha/.gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
+119-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/taha/.gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
 120            </intent-filter>
 121            <intent-filter>
-121-->[androidx.profileinstaller:profileinstaller:1.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
+121-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/taha/.gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
 122                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-122-->[androidx.profileinstaller:profileinstaller:1.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
-122-->[androidx.profileinstaller:profileinstaller:1.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
+122-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/taha/.gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
+122-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/taha/.gradle/caches/transforms-3/dbef6168e23172d5f1bf043d026f6092/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
 123            </intent-filter>
 124        </receiver>
 125
 126        <activity
-126-->[com.journeyapps:zxing-android-embedded:4.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:47:9-53:63
+126-->[com.journeyapps:zxing-android-embedded:4.3.0] /Users/taha/.gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:47:9-53:63
 127            android:name="com.journeyapps.barcodescanner.CaptureActivity"
-127-->[com.journeyapps:zxing-android-embedded:4.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:48:13-74
+127-->[com.journeyapps:zxing-android-embedded:4.3.0] /Users/taha/.gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:48:13-74
 128            android:clearTaskOnLaunch="true"
-128-->[com.journeyapps:zxing-android-embedded:4.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:49:13-45
+128-->[com.journeyapps:zxing-android-embedded:4.3.0] /Users/taha/.gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:49:13-45
 129            android:screenOrientation="sensorLandscape"
-129-->[com.journeyapps:zxing-android-embedded:4.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:50:13-56
+129-->[com.journeyapps:zxing-android-embedded:4.3.0] /Users/taha/.gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:50:13-56
 130            android:stateNotNeeded="true"
-130-->[com.journeyapps:zxing-android-embedded:4.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:51:13-42
+130-->[com.journeyapps:zxing-android-embedded:4.3.0] /Users/taha/.gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:51:13-42
 131            android:theme="@style/zxing_CaptureTheme"
-131-->[com.journeyapps:zxing-android-embedded:4.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:52:13-54
+131-->[com.journeyapps:zxing-android-embedded:4.3.0] /Users/taha/.gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:52:13-54
 132            android:windowSoftInputMode="stateAlwaysHidden" />
-132-->[com.journeyapps:zxing-android-embedded:4.3.0] /private/var/folders/zt/y0_wwqs55gl2k65zhsk_rnm80000gn/T/cursor-sandbox-cache/05c3e8973ec9023758c1447b7c20a2d7/gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:53:13-60
+132-->[com.journeyapps:zxing-android-embedded:4.3.0] /Users/taha/.gradle/caches/transforms-3/f94cfbbf6924e21e98f9e1a57c2bfe34/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:53:13-60
 133    </application>
 134
 135</manifest>

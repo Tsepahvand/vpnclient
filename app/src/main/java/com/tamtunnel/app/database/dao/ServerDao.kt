@@ -15,9 +15,6 @@ interface ServerDao {
     @Query("SELECT * FROM servers WHERE id = :id")
     suspend fun getServerById(id: Long): ServerEntity?
 
-    @Query("SELECT * FROM servers WHERE id = :id")
-    fun getServerByIdFlow(id: Long): Flow<ServerEntity?>
-
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(server: ServerEntity): Long
 
