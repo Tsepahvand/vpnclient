@@ -28,6 +28,8 @@ class PreferencesManager @Inject constructor(
         val AUTO_UPDATE_SUBSCRIPTION = booleanPreferencesKey("auto_update_subscription")
         val TRAFFIC_UPLOAD = longPreferencesKey("traffic_upload")
         val TRAFFIC_DOWNLOAD = longPreferencesKey("traffic_download")
+        val CURRENT_UPLOAD_SPEED = longPreferencesKey("current_upload_speed")
+        val CURRENT_DOWNLOAD_SPEED = longPreferencesKey("current_download_speed")
         val LAST_CONNECTION_START = longPreferencesKey("last_connection_start")
 
         // MUX settings
@@ -82,10 +84,30 @@ class PreferencesManager @Inject constructor(
     // --- Traffic ---
     val trafficUpload: Flow<Long> = context.dataStore.data.map { it[Keys.TRAFFIC_UPLOAD] ?: 0L }
     val trafficDownload: Flow<Long> = context.dataStore.data.map { it[Keys.TRAFFIC_DOWNLOAD] ?: 0L }
+    val currentUploadSpeed: Flow<Long> = context.dataStore.data.map { it[Keys.CURRENT_UPLOAD_SPEED] ?: 0L }
+    val currentDownloadSpeed: Flow<Long> = context.dataStore.data.map { it[Keys.CURRENT_DOWNLOAD_SPEED] ?: 0L }
     suspend fun addTraffic(upload: Long, download: Long) {
         context.dataStore.edit { prefs ->
             prefs[Keys.TRAFFIC_UPLOAD] = (prefs[Keys.TRAFFIC_UPLOAD] ?: 0L) + upload
             prefs[Keys.TRAFFIC_DOWNLOAD] = (prefs[Keys.TRAFFIC_DOWNLOAD] ?: 0L) + download
+        }
+    }
+    suspend fun setCurrentSpeed(upload: Long, download: Long) {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.CURRENT_UPLOAD_SPEED] = upload
+            prefs[Keys.CURRENT_DOWNLOAD_SPEED] = download
+        }
+    }
+    suspend fun resetCurrentSpeed() {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.CURRENT_UPLOAD_SPEED] = 0L
+            prefs[Keys.CURRENT_DOWNLOAD_SPEED] = 0L
+        }
+    }
+    suspend fun resetTraffic() {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.TRAFFIC_UPLOAD] = 0L
+            prefs[Keys.TRAFFIC_DOWNLOAD] = 0L
         }
     }
 

@@ -4,6 +4,7 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -14,6 +15,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -82,71 +84,88 @@ fun ServersScreen(
         }
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Servers", fontWeight = FontWeight.Bold) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Back")
-                    }
-                },
-                actions = {
-                    IconButton(onClick = { viewModel.pingAll() }, enabled = !isPinging) {
-                        Icon(Icons.Default.Refresh, contentDescription = "Ping all")
-                    }
-                    Box {
-                        IconButton(onClick = { showImportMenu = true }) {
-                            Icon(Icons.Default.Add, contentDescription = "Add")
-                        }
-                        DropdownMenu(expanded = showImportMenu, onDismissRequest = { showImportMenu = false }) {
-                            DropdownMenuItem(text = { Text("Add Manually") }, onClick = { showImportMenu = false; onAddServer() })
-                            DropdownMenuItem(text = { Text("Import from Link") }, onClick = { showImportMenu = false; showLinkDialog = true })
-                            DropdownMenuItem(text = { Text("Import from URL") }, onClick = { showImportMenu = false; showUrlDialog = true })
-                            DropdownMenuItem(text = { Text("Import from File") }, onClick = {
-                                showImportMenu = false
-                                filePicker.launch(arrayOf("application/json", "text/plain", "*/*"))
-                            })
-                            DropdownMenuItem(text = { Text("Scan QR Code") }, onClick = {
-                                showImportMenu = false
-                                qrScannerLauncher.launch(
-                                    ScanOptions().apply {
-                                        setDesiredBarcodeFormats(ScanOptions.QR_CODE)
-                                        setPrompt("Scan V2Ray/Xray QR code")
-                                        setBeepEnabled(false)
-                                        setOrientationLocked(false)
-                                    }
-                                )
-                            })
-                        }
-                    }
-                }
-            )
-        }
-    ) { padding ->
-        if (servers.isEmpty()) {
-            Box(modifier = Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("No servers yet", style = MaterialTheme.typography.titleMedium)
-                    Spacer(modifier = Modifier.height(8.dp))
-                    OutlinedButton(onClick = { showLinkDialog = true }) { Text("Import from Link") }
-                }
-            }
-        } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize().padding(padding),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                items(servers, key = { it.id }) { server ->
-                    ServerItem(
-                        server = server,
-                        isPinging = isPinging,
-                        onSelect = { viewModel.selectServer(server) },
-                        onPing = { viewModel.pingServer(server) },
-                        onDelete = { viewModel.deleteServer(server) },
-                        onEdit = { onEditServer(server.id) }
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(
+                Brush.verticalGradient(
+                    listOf(
+                        MaterialTheme.colorScheme.background,
+                        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.14f),
+                        MaterialTheme.colorScheme.background
                     )
+                )
+            )
+    ) {
+        Scaffold(
+            containerColor = Color.Transparent,
+            topBar = {
+                TopAppBar(
+                    title = { Text("Servers", fontWeight = FontWeight.Bold) },
+                    navigationIcon = {
+                        IconButton(onClick = onBack) {
+                            Icon(Icons.Default.ArrowBack, contentDescription = "Back")
+                        }
+                    },
+                    actions = {
+                        IconButton(onClick = { viewModel.pingAll() }, enabled = !isPinging) {
+                            Icon(Icons.Default.Refresh, contentDescription = "Ping all")
+                        }
+                        Box {
+                            IconButton(onClick = { showImportMenu = true }) {
+                                Icon(Icons.Default.Add, contentDescription = "Add")
+                            }
+                            DropdownMenu(expanded = showImportMenu, onDismissRequest = { showImportMenu = false }) {
+                                DropdownMenuItem(text = { Text("Add Manually") }, onClick = { showImportMenu = false; onAddServer() })
+                                DropdownMenuItem(text = { Text("Import from Link") }, onClick = { showImportMenu = false; showLinkDialog = true })
+                                DropdownMenuItem(text = { Text("Import from URL") }, onClick = { showImportMenu = false; showUrlDialog = true })
+                                DropdownMenuItem(text = { Text("Import from File") }, onClick = {
+                                    showImportMenu = false
+                                    filePicker.launch(arrayOf("application/json", "text/plain", "*/*"))
+                                })
+                                DropdownMenuItem(text = { Text("Scan QR Code") }, onClick = {
+                                    showImportMenu = false
+                                    qrScannerLauncher.launch(
+                                        ScanOptions().apply {
+                                            setDesiredBarcodeFormats(ScanOptions.QR_CODE)
+                                            setPrompt("Scan V2Ray/Xray QR code")
+                                            setBeepEnabled(false)
+                                            setOrientationLocked(false)
+                                        }
+                                    )
+                                })
+                            }
+                        }
+                    }
+                )
+            }
+        ) { padding ->
+            if (servers.isEmpty()) {
+                Box(modifier = Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
+                    ElevatedCard {
+                        Column(modifier = Modifier.padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text("No servers yet", style = MaterialTheme.typography.titleMedium)
+                            Spacer(modifier = Modifier.height(8.dp))
+                            OutlinedButton(onClick = { showLinkDialog = true }) { Text("Import from Link") }
+                        }
+                    }
+                }
+            } else {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize().padding(padding),
+                    contentPadding = PaddingValues(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    items(servers, key = { it.id }) { server ->
+                        ServerItem(
+                            server = server,
+                            isPinging = isPinging,
+                            onSelect = { viewModel.selectServer(server) },
+                            onPing = { viewModel.pingServer(server) },
+                            onDelete = { viewModel.deleteServer(server) },
+                            onEdit = { onEditServer(server.id) }
+                        )
+                    }
                 }
             }
         }
@@ -204,7 +223,7 @@ private fun ServerItem(
 ) {
     var showMenu by remember { mutableStateOf(false) }
 
-    Card(
+    ElevatedCard(
         modifier = Modifier
             .fillMaxWidth()
             .combinedClickable(

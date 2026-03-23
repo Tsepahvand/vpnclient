@@ -11,51 +11,55 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Color(0xFFD0BCFF),
-    onPrimary = Color(0xFF381E72),
-    primaryContainer = Color(0xFF4F378B),
-    onPrimaryContainer = Color(0xFFEADDFF),
-    secondary = Color(0xFFCCC2DC),
-    onSecondary = Color(0xFF332D41),
-    secondaryContainer = Color(0xFF4A4458),
-    onSecondaryContainer = Color(0xFFE8DEF8),
-    tertiary = Color(0xFFEFB8C8),
-    onTertiary = Color(0xFF492532),
-    error = Color(0xFFF2B8B5),
-    onError = Color(0xFF601410),
-    errorContainer = Color(0xFF8C1D18),
-    onErrorContainer = Color(0xFFF9DEDC),
-    background = Color(0xFF1C1B1F),
-    onBackground = Color(0xFFE6E1E5),
-    surface = Color(0xFF1C1B1F),
-    onSurface = Color(0xFFE6E1E5),
-    surfaceVariant = Color(0xFF49454F),
-    onSurfaceVariant = Color(0xFFCAC4D0),
-    outline = Color(0xFF938F99)
+    primary = Color(0xFFBFA7FF),
+    onPrimary = Color(0xFF2F1A63),
+    primaryContainer = Color(0xFF4A2B8D),
+    onPrimaryContainer = Color(0xFFEADFFF),
+    secondary = Color(0xFFB9C4FF),
+    onSecondary = Color(0xFF1D2A55),
+    secondaryContainer = Color(0xFF35447A),
+    onSecondaryContainer = Color(0xFFDCE2FF),
+    tertiary = Color(0xFF8DE5D4),
+    onTertiary = Color(0xFF003730),
+    tertiaryContainer = Color(0xFF005047),
+    onTertiaryContainer = Color(0xFFA9F5E8),
+    error = Color(0xFFFFB4AB),
+    onError = Color(0xFF690005),
+    errorContainer = Color(0xFF93000A),
+    onErrorContainer = Color(0xFFFFDAD6),
+    background = Color(0xFF0F1118),
+    onBackground = Color(0xFFE3E6F2),
+    surface = Color(0xFF131722),
+    onSurface = Color(0xFFE3E6F2),
+    surfaceVariant = Color(0xFF2A3142),
+    onSurfaceVariant = Color(0xFFC2C9DA),
+    outline = Color(0xFF8B93A9)
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Color(0xFF6750A4),
+    primary = Color(0xFF6547B2),
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFEADDFF),
-    onPrimaryContainer = Color(0xFF21005D),
-    secondary = Color(0xFF625B71),
+    primaryContainer = Color(0xFFE9DFFF),
+    onPrimaryContainer = Color(0xFF22005D),
+    secondary = Color(0xFF435B9A),
     onSecondary = Color.White,
-    secondaryContainer = Color(0xFFE8DEF8),
-    onSecondaryContainer = Color(0xFF1D192B),
-    tertiary = Color(0xFF7D5260),
+    secondaryContainer = Color(0xFFDCE2FF),
+    onSecondaryContainer = Color(0xFF001848),
+    tertiary = Color(0xFF006A60),
     onTertiary = Color.White,
+    tertiaryContainer = Color(0xFFA9F5E8),
+    onTertiaryContainer = Color(0xFF00201C),
     error = Color(0xFFB3261E),
     onError = Color.White,
     errorContainer = Color(0xFFF9DEDC),
     onErrorContainer = Color(0xFF410E0B),
-    background = Color(0xFFFFFBFE),
-    onBackground = Color(0xFF1C1B1F),
-    surface = Color(0xFFFFFBFE),
-    onSurface = Color(0xFF1C1B1F),
-    surfaceVariant = Color(0xFFE7E0EC),
-    onSurfaceVariant = Color(0xFF49454F),
-    outline = Color(0xFF79747E)
+    background = Color(0xFFF5F7FF),
+    onBackground = Color(0xFF161B2A),
+    surface = Color(0xFFFFFFFF),
+    onSurface = Color(0xFF161B2A),
+    surfaceVariant = Color(0xFFE7EAF6),
+    onSurfaceVariant = Color(0xFF444C61),
+    outline = Color(0xFF747C91)
 )
 
 @Composable
@@ -68,7 +72,7 @@ fun TAMTunnelTheme(
     if (!view.isInEditMode) {
         SideEffect {
             val window = (view.context as Activity).window
-            window.statusBarColor = colorScheme.primary.toArgb()
+            window.statusBarColor = Color.Transparent.toArgb()
             WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !darkTheme
         }
     }

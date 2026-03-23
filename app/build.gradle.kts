@@ -38,10 +38,21 @@ android {
     buildFeatures {
         compose = true
     }
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a", "x86_64")
+            isUniversalApk = true
+        }
+    }
     composeOptions {
         kotlinCompilerExtensionVersion = "1.5.5"
     }
     packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
@@ -90,6 +101,7 @@ dependencies {
 
     // JSON
     implementation("com.google.code.gson:gson:2.10.1")
+    implementation("com.ooimi.library:tun2socks:1.0.4")
 
     // Unit tests
     testImplementation("junit:junit:4.13.2")

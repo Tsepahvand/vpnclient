@@ -30,6 +30,13 @@ object TrafficMonitor {
         _downloadSpeed.value = 0L
     }
 
+    fun resetAll() {
+        _uploadSpeed.value = 0L
+        _downloadSpeed.value = 0L
+        _totalUpload.value = 0L
+        _totalDownload.value = 0L
+    }
+
     fun formatBytes(bytes: Long): String {
         return when {
             bytes < 1024 -> "$bytes B"

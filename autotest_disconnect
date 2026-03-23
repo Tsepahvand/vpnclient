@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+import datetime
+import os
+import subprocess
+import sys
+import time
+
+
+PKG = "com.tamtunnel.app"
+ACTIVITY = "com.tamtunnel.app/.ui.MainActivity"
+LOG_DIR = "/Users/taha/code/cursor_f/vpnclient/automation-logs"
+
+
+def run(cmd, check=True, timeout=45):
+    p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    if check and p.returncode != 0:
+        raise RuntimeError(f"Command failed: {' '.join(cmd)}\n{p.stderr.strip()}")
+    return p.stdout.strip()
+
+
+def adb(device, *args, check=True, timeout=45):
+    return run(["adb", "-s", device, *args], check=check, timeout=timeout)
+
+
+def first_device():
+    out = run(["adb", "devices"])
+    lines = [l for l in out.splitlines()[1:] if l.strip() and "\tdevice" in l]
+    return lines[0].split("\t")[0] if lines else None
+
+
+def wait_for_connected_log(device, timeout_sec=90):
+    start = time.time()
+    while time.time() - start < timeout_sec:
+        logs = adb(device, "logcat", "-d", check=False, timeout=60)
+        if "[STACK] fd://" in logs and "[socks-in >> proxy]" in logs:
+            return True
+        time.sleep(2)
+    return False
+
+
+def main():
+    os.makedirs(LOG_DIR, exist_ok=True)
+    ts = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    log_file = os.path.join(LOG_DIR, f"disconnect_stability_{ts}.log")
+
+    device = first_device()
+    if not device:
+        print("No connected adb device.", flush=True)
+        return 2
+
+    print(f"Using device: {device}", flush=True)
+    adb(device, "logcat", "-c", check=False)
+    adb(device, "shell", "am", "force-stop", PKG, check=False)
+
+    print("Starting app with autotest_connect...", flush=True)
+    adb(device, "shell", "am", "start", "-n", ACTIVITY, "--ez", "autotest_connect", "true", check=False)
+    connected = wait_for_connected_log(device)
+    if not connected:
+        logs = adb(device, "logcat", "-d", check=False, timeout=90)
+        with open(log_file, "w", encoding="utf-8") as f:
+            f.write(logs)
+        print(f"FAILED: did not reach connected state. Logs: {log_file}", flush=True)
+        return 1
+
+    pid_before = adb(device, "shell", "pidof", PKG, check=False).strip()
+    print(f"Connected. PID before disconnect: {pid_before or 'N/A'}", flush=True)
+
+    print("Triggering disconnect via autotest intent...", flush=True)
+    adb(device, "shell", "am", "start", "-n", ACTIVITY, "--ez", "autotest_disconnect", "true", check=False)
+    time.sleep(8)
+
+    pid_after = adb(device, "shell", "pidof", PKG, check=False).strip()
+    logs = adb(device, "logcat", "-d", check=False, timeout=90)
+    with open(log_file, "w", encoding="utf-8") as f:
+        f.write(logs)
+
+    has_crash = (
+        ("FATAL EXCEPTION" in logs and "Process: com.tamtunnel.app" in logs)
+        or ("ANR in com.tamtunnel.app" in logs)
+        or ("Fatal signal" in logs and "com.tamtunnel.app" in logs)
+        or ("signal 11 (SIGSEGV)" in logs and "com.tamtunnel.app" in logs)
+        or ("signal 6 (SIGABRT)" in logs and "com.tamtunnel.app" in logs)
+    )
+
+    print(f"PID after disconnect: {pid_after or 'N/A'}", flush=True)
+    print(f"Log file: {log_file}", flush=True)
+
+    if has_crash:
+        print("FAILED: crash/kill markers detected around disconnect.", flush=True)
+        return 1
+    if not pid_after:
+        print("FAILED: app process is not alive after disconnect.", flush=True)
+        return 1
+
+    print("PASS: app stays alive after disconnect, no crash markers found.", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+

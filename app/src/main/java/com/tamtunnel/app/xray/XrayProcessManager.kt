@@ -35,6 +35,8 @@ class XrayProcessManager(
                 return@withContext Result.failure(IllegalStateException(msg))
             }
 
+            ensureGeoAssets()
+
             val configFile = File(context.filesDir, "xray_config.json")
             configFile.writeText(configJson)
 
@@ -53,13 +55,20 @@ class XrayProcessManager(
 
             process?.inputStream?.let { stream ->
                 Thread {
-                    BufferedReader(InputStreamReader(stream)).use { reader ->
-                        var line: String?
-                        while (reader.readLine().also { line = it } != null && isRunning.get()) {
-                            line?.let {
-                                Log.i(TAG, it)
-                                logBuffer.append(it)
+                    try {
+                        BufferedReader(InputStreamReader(stream)).use { reader ->
+                            var line: String? = null
+                            while (isRunning.get() && reader.readLine().also { line = it } != null) {
+                                line?.let {
+                                    Log.i(TAG, it)
+                                    logBuffer.append(it)
+                                }
                             }
+                        }
+                    } catch (e: Exception) {
+                        // Normal during disconnect/stop: stream can be closed from another thread.
+                        if (isRunning.get()) {
+                            logBuffer.append("[WARN] Xray log stream interrupted: ${e.message}")
                         }
                     }
                     if (isRunning.get()) {
@@ -93,24 +102,84 @@ class XrayProcessManager(
 
     private fun extractXrayBinary(): File? {
         return try {
+            // Prefer immutable nativeLibraryDir path on Android 10+ (writable app dirs may be noexec).
+            val nativeCandidate = File(context.applicationInfo.nativeLibraryDir, "libxray.so")
+            if (nativeCandidate.exists()) {
+                logBuffer.append("[INFO] Using native xray binary: ${nativeCandidate.absolutePath}")
+                return nativeCandidate
+            }
+
             val assetManager = context.assets
             val files = assetManager.list(ASSET_XRAY_PATH) ?: return null
 
             val binaryName = files.find { it == XRAY_BINARY_NAME || it.startsWith("xray") }
                 ?: files.firstOrNull() ?: return null
 
-            val destDir = File(context.filesDir, "xray")
-            destDir.mkdirs()
+            val candidateDirs = listOf(
+                File(context.codeCacheDir, "xray"),
+                File(context.noBackupFilesDir, "xray"),
+                File(context.filesDir, "xray")
+            )
 
-            val destFile = File(destDir, XRAY_BINARY_NAME)
-            assetManager.open("$ASSET_XRAY_PATH/$binaryName").use { input ->
-                destFile.outputStream().use { output -> input.copyTo(output) }
+            for (destDir in candidateDirs) {
+                if (!destDir.exists()) destDir.mkdirs()
+                val destFile = File(destDir, XRAY_BINARY_NAME)
+
+                assetManager.open("$ASSET_XRAY_PATH/$binaryName").use { input ->
+                    destFile.outputStream().use { output -> input.copyTo(output) }
+                }
+
+                // Force chmod via shell as some devices ignore Java executable flags alone.
+                runCatching {
+                    ProcessBuilder("chmod", "755", destFile.absolutePath)
+                        .redirectErrorStream(true)
+                        .start()
+                        .waitFor()
+                }
+
+                destFile.setReadable(true, false)
+                destFile.setWritable(true, true)
+                destFile.setExecutable(true, false)
+
+                logBuffer.append("[INFO] Xray asset extracted to: ${destFile.absolutePath}")
+                if (canExecuteBinary(destFile)) return destFile
             }
-            destFile.setExecutable(true)
-            destFile
+            null
         } catch (e: Exception) {
             Log.e(TAG, "Failed to extract Xray binary", e)
             null
+        }
+    }
+
+    private fun canExecuteBinary(file: File): Boolean {
+        return try {
+            val proc = ProcessBuilder(file.absolutePath, "version")
+                .redirectErrorStream(true)
+                .start()
+            proc.inputStream.bufferedReader().use { _ ->
+                // no-op: consume quickly to avoid blocking in some devices
+            }
+            proc.waitFor()
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun ensureGeoAssets() {
+        copyAssetIfMissing("xray/geoip.dat", File(context.filesDir, "geoip.dat"))
+        copyAssetIfMissing("xray/geosite.dat", File(context.filesDir, "geosite.dat"))
+    }
+
+    private fun copyAssetIfMissing(assetPath: String, dest: File) {
+        if (dest.exists()) return
+        runCatching {
+            context.assets.open(assetPath).use { input ->
+                dest.outputStream().use { output -> input.copyTo(output) }
+            }
+            logBuffer.append("[INFO] Asset copied: ${dest.name}")
+        }.onFailure { e ->
+            logBuffer.append("[WARN] Failed to copy asset ${dest.name}: ${e.message}")
         }
     }
 }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.tamtunnel.app.config.ConfigParserTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-03-23T03:00:16" hostname="Tahas-MacBook-Pro.local" time="0.068">
+  <properties/>
+  <testcase name="invalid link returns null" classname="com.tamtunnel.app.config.ConfigParserTest" time="0.051"/>
+  <testcase name="parse vless link" classname="com.tamtunnel.app.config.ConfigParserTest" time="0.004"/>
+  <testcase name="parse shadowsocks link" classname="com.tamtunnel.app.config.ConfigParserTest" time="0.009"/>
+  <testcase name="parse vmess link" classname="com.tamtunnel.app.config.ConfigParserTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,6 +1,7 @@
 package com.tamtunnel.app.ui.screen
 
 import android.widget.Toast
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -13,6 +14,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -41,80 +43,97 @@ fun SubscriptionScreen(
         }
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Subscriptions", fontWeight = FontWeight.Bold) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Back")
-                    }
-                },
-                actions = {
-                    IconButton(onClick = { viewModel.refreshAll() }, enabled = !isRefreshing) {
-                        Icon(Icons.Default.Refresh, contentDescription = "Refresh all")
-                    }
-                    IconButton(onClick = { showAddDialog = true }) {
-                        Icon(Icons.Default.Add, contentDescription = "Add")
-                    }
-                }
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(
+                Brush.verticalGradient(
+                    listOf(
+                        MaterialTheme.colorScheme.background,
+                        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.14f),
+                        MaterialTheme.colorScheme.background
+                    )
+                )
             )
-        }
-    ) { padding ->
-        if (subscriptions.isEmpty()) {
-            Box(
-                modifier = Modifier.fillMaxSize().padding(padding),
-                contentAlignment = Alignment.Center
-            ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("No subscriptions", style = MaterialTheme.typography.titleMedium)
-                    TextButton(onClick = { showAddDialog = true }) { Text("Add Subscription") }
-                }
+    ) {
+        Scaffold(
+            containerColor = MaterialTheme.colorScheme.background.copy(alpha = 0.84f),
+            topBar = {
+                TopAppBar(
+                    title = { Text("Subscriptions", fontWeight = FontWeight.Bold) },
+                    navigationIcon = {
+                        IconButton(onClick = onBack) {
+                            Icon(Icons.Default.ArrowBack, contentDescription = "Back")
+                        }
+                    },
+                    actions = {
+                        IconButton(onClick = { viewModel.refreshAll() }, enabled = !isRefreshing) {
+                            Icon(Icons.Default.Refresh, contentDescription = "Refresh all")
+                        }
+                        IconButton(onClick = { showAddDialog = true }) {
+                            Icon(Icons.Default.Add, contentDescription = "Add")
+                        }
+                    }
+                )
             }
-        } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize().padding(padding),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                items(subscriptions, key = { it.id }) { sub ->
-                    Card(modifier = Modifier.fillMaxWidth()) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth().padding(16.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(sub.name, fontWeight = FontWeight.Medium)
-                                Text(
-                                    sub.url,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    maxLines = 1
-                                )
-                                if (sub.lastUpdate > 0) {
-                                    val ago = (System.currentTimeMillis() - sub.lastUpdate) / 60000
+        ) { padding ->
+            if (subscriptions.isEmpty()) {
+                Box(
+                    modifier = Modifier.fillMaxSize().padding(padding),
+                    contentAlignment = Alignment.Center
+                ) {
+                    ElevatedCard {
+                        Column(modifier = Modifier.padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text("No subscriptions", style = MaterialTheme.typography.titleMedium)
+                            TextButton(onClick = { showAddDialog = true }) { Text("Add Subscription") }
+                        }
+                    }
+                }
+            } else {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize().padding(padding),
+                    contentPadding = PaddingValues(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    items(subscriptions, key = { it.id }) { sub ->
+                        ElevatedCard(modifier = Modifier.fillMaxWidth()) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(sub.name, fontWeight = FontWeight.Medium)
                                     Text(
-                                        "Updated ${ago}m ago",
-                                        style = MaterialTheme.typography.labelSmall
+                                        sub.url,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        maxLines = 1
                                     )
+                                    if (sub.lastUpdate > 0) {
+                                        val ago = (System.currentTimeMillis() - sub.lastUpdate) / 60000
+                                        Text(
+                                            "Updated ${ago}m ago",
+                                            style = MaterialTheme.typography.labelSmall
+                                        )
+                                    }
                                 }
-                            }
-                            IconButton(onClick = { viewModel.refreshSubscription(sub.id) }) {
-                                Icon(Icons.Default.Refresh, contentDescription = "Refresh")
-                            }
-                            IconButton(onClick = { viewModel.deleteSubscription(sub.id) }) {
-                                Icon(Icons.Default.Delete, contentDescription = "Delete",
-                                    tint = MaterialTheme.colorScheme.error)
+                                IconButton(onClick = { viewModel.refreshSubscription(sub.id) }) {
+                                    Icon(Icons.Default.Refresh, contentDescription = "Refresh")
+                                }
+                                IconButton(onClick = { viewModel.deleteSubscription(sub.id) }) {
+                                    Icon(Icons.Default.Delete, contentDescription = "Delete",
+                                        tint = MaterialTheme.colorScheme.error)
+                                }
                             }
                         }
                     }
                 }
             }
-        }
 
-        if (isRefreshing) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator()
+            if (isRefreshing) {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator()
+                }
             }
         }
     }

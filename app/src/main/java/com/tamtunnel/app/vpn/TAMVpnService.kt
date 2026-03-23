@@ -5,14 +5,19 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Intent
+import android.net.TrafficStats
 import android.net.VpnService
 import android.os.Build
 import android.os.ParcelFileDescriptor
 import androidx.core.app.NotificationCompat
+import engine.Engine
+import engine.Key
 import com.tamtunnel.app.config.ConfigSerializer
 import com.tamtunnel.app.config.model.ProxyConfig
 import com.tamtunnel.app.ui.MainActivity
 import com.tamtunnel.app.utils.LogBuffer
+import com.tamtunnel.app.utils.PreferencesManager
+import com.tamtunnel.app.utils.TrafficMonitor
 import com.tamtunnel.app.xray.XrayConfigGenerator
 import com.tamtunnel.app.xray.XrayProcessManager
 import dagger.hilt.android.AndroidEntryPoint
@@ -26,8 +31,11 @@ class TAMVpnService : VpnService() {
     @Inject lateinit var xrayProcessManager: XrayProcessManager
     @Inject lateinit var configSerializer: ConfigSerializer
     @Inject lateinit var logBuffer: LogBuffer
+    @Inject lateinit var preferencesManager: PreferencesManager
 
     private var vpnInterface: ParcelFileDescriptor? = null
+    private var tun2SocksJob: Job? = null
+    private var trafficMonitorJob: Job? = null
     private val serviceScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
 
     companion object {
@@ -83,7 +91,6 @@ class TAMVpnService : VpnService() {
             }
             ACTION_DISCONNECT -> {
                 disconnect()
-                stopSelf()
             }
         }
         return START_STICKY
@@ -128,6 +135,11 @@ class TAMVpnService : VpnService() {
                 }
 
                 establishVpn(config.remark ?: config.address, bypassApps)
+                runCatching { preferencesManager.resetTraffic() }
+                runCatching { preferencesManager.resetCurrentSpeed() }
+                TrafficMonitor.resetAll()
+                startTun2Socks(socksPort)
+                startTrafficMonitoring()
                 broadcastState(VpnState.CONNECTED, null)
                 updateNotification("Connected - ${config.remark ?: config.address}")
                 logBuffer.append("[INFO] VPN connected: ${config.remark ?: config.address}")
@@ -157,6 +169,71 @@ class TAMVpnService : VpnService() {
         }
 
         vpnInterface = builder.establish()
+        checkNotNull(vpnInterface) { "Failed to establish VPN interface" }
+    }
+
+    private fun startTun2Socks(socksPort: Int) {
+        val tunFd = vpnInterface?.fd ?: throw IllegalStateException("VPN interface fd is not available")
+        val key = Key().apply {
+            setDevice("fd://$tunFd")
+            setMTU(VPN_MTU.toLong())
+            setProxy("socks5://127.0.0.1:$socksPort")
+            setLogLevel("info")
+        }
+
+        // Ensure no stale goroutine is left from a previous run.
+        stopTun2Socks()
+        Engine.insert(key)
+        tun2SocksJob = serviceScope.launch(Dispatchers.IO) {
+            try {
+                logBuffer.append("[INFO] Starting tun2socks bridge on fd=$tunFd socks=127.0.0.1:$socksPort")
+                Engine.start()
+                logBuffer.append("[WARN] tun2socks bridge exited")
+            } catch (e: Exception) {
+                logBuffer.append("[ERROR] tun2socks failed: ${e.message}")
+                broadcastState(VpnState.FAILED, "tun2socks failed: ${e.message}")
+            }
+        }
+    }
+
+    private fun stopTun2Socks() {
+        tun2SocksJob?.cancel()
+        tun2SocksJob = null
+        // Some ROM/device combos can crash process on Engine.stop(); tun fd close triggers exit anyway.
+        // We intentionally avoid hard stop here to keep the app process stable on disconnect.
+    }
+
+    private fun startTrafficMonitoring() {
+        stopTrafficMonitoring()
+        TrafficMonitor.resetAll()
+        trafficMonitorJob = serviceScope.launch(Dispatchers.IO) {
+            var lastTx = TrafficStats.getTotalTxBytes().coerceAtLeast(0L)
+            var lastRx = TrafficStats.getTotalRxBytes().coerceAtLeast(0L)
+            while (isActive) {
+                delay(1000)
+                val currentTx = TrafficStats.getTotalTxBytes().coerceAtLeast(0L)
+                val currentRx = TrafficStats.getTotalRxBytes().coerceAtLeast(0L)
+                val upload = (currentTx - lastTx).coerceAtLeast(0L)
+                val download = (currentRx - lastRx).coerceAtLeast(0L)
+                lastTx = currentTx
+                lastRx = currentRx
+
+                TrafficMonitor.updateSpeeds(upload, download)
+                TrafficMonitor.addTraffic(upload, download)
+                runCatching { preferencesManager.addTraffic(upload, download) }
+                runCatching { preferencesManager.setCurrentSpeed(upload, download) }
+            }
+        }
+    }
+
+    private fun stopTrafficMonitoring() {
+        trafficMonitorJob?.cancel()
+        trafficMonitorJob = null
+        TrafficMonitor.resetAll()
+        serviceScope.launch(Dispatchers.IO) {
+            runCatching { preferencesManager.resetTraffic() }
+            runCatching { preferencesManager.resetCurrentSpeed() }
+        }
     }
 
     private fun disconnect() {
@@ -167,6 +244,8 @@ class TAMVpnService : VpnService() {
 
     private fun disconnectInternal() {
         try {
+            stopTrafficMonitoring()
+            stopTun2Socks()
             vpnInterface?.close()
             vpnInterface = null
             xrayProcessManager.stop()

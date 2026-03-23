@@ -1,0 +1,14 @@
+03-23 07:58:26.984  4865  5130 D MiuiCameraCoveredManager: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String android.provider.MiuiSettings$SettingsCloudData$CloudData.getString(java.lang.String, java.lang.String)' on a null object reference
+03-23 07:58:27.009  2603 23044 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1260 com.qualcomm.qti.Performance$SendGameLaunchBroadcast.run:251 java.lang.Thread.run:1119 <bottom of call stack> <bottom of call stack> 
+03-23 07:58:27.107  4865  5008 D MultiTaskingTaskRepository: java.lang.Throwable
+03-23 07:58:27.835  2603  5753 W Binder  : java.lang.SecurityException: Binder invocation to an incorrect interface
+03-23 07:58:27.901 21278 21278 D MiuiCameraCoveredManager: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String android.provider.MiuiSettings$SettingsCloudData$CloudData.getString(java.lang.String, java.lang.String)' on a null object reference
+03-23 07:58:28.036 21278 21278 W m.tamtunnel.app: Method java.lang.Object androidx.compose.runtime.snapshots.SnapshotStateMap.mutate(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+03-23 07:58:28.180 21278 21278 W m.tamtunnel.app: Method java.lang.Object androidx.compose.runtime.snapshots.SnapshotStateList.mutate(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+03-23 07:58:28.874  2603  8134 E ActivityManager: java.lang.Throwable
+03-23 07:58:29.294  7535  7535 W z       : 	at java.lang.reflect.Method.invoke(Native Method)
+03-23 07:58:30.000 23192 23227 D StrictMode: 	at java.lang.Thread.run(Thread.java:1119)
+03-23 07:58:30.000 23192 23227 D StrictMode: 	at java.lang.Thread.run(Thread.java:1119)
+03-23 07:58:32.010  4441  4999 E ServiceDeliveryCompat: java.lang.IllegalArgumentException: Unknown authority com.miui.personalassistant.servicedeliver.system.provider
+03-23 07:58:32.010  4441  4999 E ServiceDeliveryCompat: 	at java.lang.Thread.run(Thread.java:1119)
+03-23 07:58:39.652  4847  5959 E PhoneAdapter: get ntnphones failed, exception: java.lang.IllegalStateException: Default phones haven't been made yet!

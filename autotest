@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+import re
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+
+
+PKG = "com.tamtunnel.app"
+ACTIVITY = "com.tamtunnel.app/.ui.MainActivity"
+
+
+def p(msg):
+    print(msg, flush=True)
+
+
+def run(cmd, check=True, timeout=30):
+    p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    if check and p.returncode != 0:
+        raise RuntimeError(f"Command failed: {' '.join(cmd)}\n{p.stderr.strip()}")
+    return p.stdout
+
+
+def adb(*args, check=True, timeout=30):
+    return run(["adb", *args], check=check, timeout=timeout)
+
+
+def parse_center(bounds: str):
+    m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", bounds or "")
+    if not m:
+        return None
+    x1, y1, x2, y2 = map(int, m.groups())
+    return (x1 + x2) // 2, (y1 + y2) // 2
+
+
+def dump_ui_xml():
+    raw = adb("exec-out", "uiautomator", "dump", "/dev/tty", check=False, timeout=40)
+    start = raw.find("<?xml")
+    if start < 0:
+        return None
+    end_marker = "UI hierchary dumped to:"
+    end = raw.find(end_marker)
+    xml = raw[start:end].strip() if end > start else raw[start:].strip()
+    return xml
+
+
+def nodes_with_text(root, texts):
+    wanted = {t.lower() for t in texts}
+    out = []
+    for n in root.iter("node"):
+        t = (n.attrib.get("text") or "").strip()
+        if t and t.lower() in wanted:
+            out.append(n)
+    return out
+
+
+def tap_node(node):
+    center = parse_center(node.attrib.get("bounds", ""))
+    if not center:
+        return False
+    x, y = center
+    try:
+        adb("shell", "input", "tap", str(x), str(y))
+        return True
+    except Exception:
+        return False
+
+
+def tap_first_text(root, labels):
+    nodes = nodes_with_text(root, labels)
+    for n in nodes:
+        if tap_node(n):
+            return True
+    return False
+
+
+def monkey_touch(count=25, throttle_ms=300):
+    adb(
+        "shell", "monkey",
+        "-p", PKG,
+        "--pct-touch", "100",
+        "--pct-motion", "0",
+        "--pct-trackball", "0",
+        "--pct-nav", "0",
+        "--pct-majornav", "0",
+        "--pct-syskeys", "0",
+        "--pct-anyevent", "0",
+        "--throttle", str(throttle_ms),
+        str(count),
+        check=False,
+        timeout=max(60, count * (throttle_ms // 10))
+    )
+
+
+def collect_all_texts(root):
+    texts = []
+    for n in root.iter("node"):
+        t = (n.attrib.get("text") or "").strip()
+        if t:
+            texts.append(t)
+    return texts
+
+
+def verify_data_plane(timeout_sec=30):
+    p("Verifying real traffic flow (tun2socks -> xray)...")
+    adb("shell", "am", "start", "-a", "android.intent.action.VIEW", "-d", "https://example.com", check=False)
+    start = time.time()
+    while time.time() - start < timeout_sec:
+        time.sleep(3)
+        logs = adb("logcat", "-d", check=False, timeout=40)
+        has_tun2socks = ("[STACK] fd://" in logs) or ("tun2socks" in logs.lower())
+        has_xray_flow = "[socks-in >> proxy]" in logs
+        if has_tun2socks and has_xray_flow:
+            p("DATA-PLANE OK: Traffic is flowing through tun2socks and xray.")
+            return True
+    p("DATA-PLANE FAILED: No tun2socks/xray traffic evidence found in logs.")
+    return False
+
+
+def verify_data_plane_without_ui(timeout_sec=60):
+    p("UI dump unavailable, switching to log-based connection verification...")
+    adb("logcat", "-c", check=False)
+    adb("shell", "am", "force-stop", PKG, check=False)
+    adb("shell", "am", "start", "-n", ACTIVITY, "--ez", "autotest_connect", "true", check=False)
+    time.sleep(6)
+    adb("shell", "am", "start", "-a", "android.intent.action.VIEW", "-d", "https://example.com", check=False)
+
+    start = time.time()
+    while time.time() - start < timeout_sec:
+        time.sleep(3)
+        logs = adb("logcat", "-d", check=False, timeout=40)
+        has_tun2socks = ("[STACK] fd://" in logs) or ("tun2socks" in logs.lower())
+        has_xray_flow = "[socks-in >> proxy]" in logs
+        if has_tun2socks and has_xray_flow:
+            p("CONNECTED + DATA-PLANE OK (log-based fallback).")
+            return True
+    p("FAILED: Could not verify connection/data-plane in fallback mode.")
+    return False
+
+
+def main():
+    p("== TAM Tunnel UI autotest ==")
+    p("Checking device...")
+    devices = adb("devices")
+    lines = [l for l in devices.splitlines()[1:] if l.strip()]
+    if not any("\tdevice" in l for l in lines):
+        p("No connected adb device.")
+        return 2
+
+    p("Starting app...")
+    adb("logcat", "-c", check=False)
+    adb("shell", "am", "force-stop", PKG, check=False)
+    adb("shell", "am", "start", "-n", ACTIVITY, "--ez", "autotest_connect", "true")
+    time.sleep(2)
+
+    xml = dump_ui_xml()
+    if not xml:
+        return 0 if verify_data_plane_without_ui() else 3
+    root = ET.fromstring(xml)
+
+    p("Auto-connect intent sent. Monitoring state...")
+
+    start = time.time()
+    timeout_sec = 120
+    permission_tapped = False
+    while time.time() - start < timeout_sec:
+        time.sleep(2)
+        xml = dump_ui_xml()
+        if not xml:
+            continue
+        root = ET.fromstring(xml)
+        all_texts = collect_all_texts(root)
+        lower = [t.lower() for t in all_texts]
+
+        if "disconnect" in lower or any("connected:" in t.lower() for t in all_texts):
+            p("CONNECTED: VPN session appears active.")
+            return 0 if verify_data_plane() else 1
+
+        if any("cannot run program" in t.lower() for t in all_texts):
+            p("FAILED: Xray binary execution error detected in UI.")
+            for t in all_texts:
+                if "cannot run program" in t.lower():
+                    p(f"Detail: {t}")
+                    break
+            return 1
+
+        if tap_first_text(root, ["Allow", "OK", "Allow only while using the app", "While using the app"]):
+            permission_tapped = True
+            p("Tapped permission dialog button.")
+            continue
+
+        if "connect" in lower and not permission_tapped:
+            monkey_touch(count=6, throttle_ms=250)
+
+    p("TIMEOUT: Did not reach connected state.")
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
