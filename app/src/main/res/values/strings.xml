@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TAM Tunnel</string>
+    <string name="connect">Connect</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="servers">Servers</string>
+    <string name="logs">Logs</string>
+    <string name="settings">Settings</string>
+    <string name="home">Home</string>
+    <string name="add_server">Add Server</string>
+    <string name="import_from_clipboard">Import from Clipboard</string>
+    <string name="import_from_url">Import from URL</string>
+    <string name="import_from_file">Import from File</string>
+    <string name="import_from_qr">Import from QR Code</string>
+    <string name="subscription">Subscription</string>
+    <string name="ping">Ping</string>
+    <string name="upload">Upload</string>
+    <string name="download">Download</string>
+    <string name="traffic">Traffic</string>
+</resources>
